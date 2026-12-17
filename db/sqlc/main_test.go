@@ -11,7 +11,7 @@ import (
 
 const (
 	dbDriver = "postgres"
-	dbSource = "postgresql://user:password@host:port/bank?sslmode=disable"
+	dbSource = "postgresql://root:secret@localhost:5432/bank?sslmode=disable"
 )
 
 var testQueries *Queries
