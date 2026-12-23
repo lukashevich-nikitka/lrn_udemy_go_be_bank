@@ -38,6 +38,14 @@ jobs:
       with:
         go-version-file: 'go.mod'
       id: go
+
+    - name: Create app.env from secrets
+      run: |
+        cat > app.env <<EOF
+        DB_DRIVER=${{ secrets.DB_DRIVER }}
+        DB_SOURCE=${{ secrets.DB_SOURCE }}
+        SERVER_ADDRESS=${{ secrets.SERVER_ADDRESS }}
+        EOF
     
     - name: Install golang-migrate
       run: | 
