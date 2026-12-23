@@ -9,8 +9,10 @@ import (
 )
 
 func createTestAccount(t *testing.T) Account {
+	user := createTestUser(t)
+
 	args := CreateAccountParams{
-		Owner: util.GenerateRandomString(5), Balance: util.GenerateRandomBalance(), Currency: util.GenerateRandomCurrency(),
+		Owner: user.Username, Balance: util.GenerateRandomBalance(), Currency: util.GenerateRandomCurrency(),
 	}
 
 	acc, err := testQueries.CreateAccount(context.Background(), args)

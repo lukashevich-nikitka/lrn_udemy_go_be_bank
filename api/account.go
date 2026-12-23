@@ -35,6 +35,14 @@ func (server *Server) createAccount(ctx *gin.Context) {
 		return
 	}
 
+	_, err := server.store.GetUser(ctx, req.Owner)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			ctx.JSON(http.StatusForbidden, errorResponse(err))
+		}
+		ctx.JSON(http.StatusInternalServerError, errorResponse(err))
+	}
+
 	arg := db.CreateAccountParams{
 		Owner:    req.Owner,
 		Currency: req.Currency,
