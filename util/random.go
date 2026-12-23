@@ -7,7 +7,7 @@ import (
 
 const alphabet string = "abcdefghijklmnopqrstuvwxyz"
 
-var currencies = [...]string{"USD", "EUR", "INR"}
+var currencies = [...]string{USD, EUR, INR}
 
 func GenerateRandomNumber(min int, max int) int {
 	return rand.Intn(max-min) + min
