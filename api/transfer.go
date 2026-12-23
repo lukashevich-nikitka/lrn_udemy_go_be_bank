@@ -59,7 +59,7 @@ func (server *Server) validAccount(ctx *gin.Context, accID int64, currency strin
 	}
 
 	if acc.Currency != currency {
-		err := fmt.Errorf("Account %d currency missmatch: %d vs requested %d", acc.ID, acc.Currency, currency)
+		err := fmt.Errorf("Account %d currency missmatch: %s vs requested %s", acc.ID, acc.Currency, currency)
 		ctx.JSON(http.StatusBadRequest, errorResponse(err))
 		return false
 	}
