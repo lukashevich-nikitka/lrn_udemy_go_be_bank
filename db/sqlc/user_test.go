@@ -10,11 +10,14 @@ import (
 )
 
 func createTestUser(t *testing.T) User {
+	hashedPassword, err := util.HashPassword(util.GenerateRandomString(10))
+	require.NoError(t, err)
+
 	args := CreateUserParams{
 		Username:       util.GenerateRandomString(5),
 		FullName:       fmt.Sprintf("%s %s", util.GenerateRandomString(5), util.GenerateRandomString(5)),
 		Email:          fmt.Sprintf("%s%s", util.GenerateRandomString(5), "@email.com"),
-		HashedPassword: util.GenerateRandomString(12),
+		HashedPassword: hashedPassword,
 	}
 
 	user, err := testQueries.CreateUser(context.Background(), args)
