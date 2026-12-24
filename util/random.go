@@ -1,6 +1,7 @@
 package util
 
 import (
+	"fmt"
 	"math/rand"
 	"strings"
 )
@@ -26,6 +27,10 @@ func GenerateRandomString(n int) string {
 	}
 
 	return builder.String()
+}
+
+func GenerateRandomEmail() string {
+	return fmt.Sprintf("%s%s", GenerateRandomString(5), "@email.com")
 }
 
 func GenerateRandomCurrency() string {

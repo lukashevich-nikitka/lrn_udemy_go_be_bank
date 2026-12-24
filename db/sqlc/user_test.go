@@ -16,7 +16,7 @@ func createTestUser(t *testing.T) User {
 	args := CreateUserParams{
 		Username:       util.GenerateRandomString(5),
 		FullName:       fmt.Sprintf("%s %s", util.GenerateRandomString(5), util.GenerateRandomString(5)),
-		Email:          fmt.Sprintf("%s%s", util.GenerateRandomString(5), "@email.com"),
+		Email:          util.GenerateRandomEmail(),
 		HashedPassword: hashedPassword,
 	}
 

@@ -72,20 +72,22 @@ func TestGetAccount(t *testing.T) {
 	for i := range testCases {
 		tc := testCases[i]
 
-		ctrl := gomock.NewController(t)
+		t.Run(tc.name, func(t *testing.T) {
+			ctrl := gomock.NewController(t)
 
-		store := mockdb.NewMockStore(ctrl)
-		tc.buildStubs(store)
+			store := mockdb.NewMockStore(ctrl)
+			tc.buildStubs(store)
 
-		server := NewServer(store)
-		recorder := httptest.NewRecorder()
+			server := NewServer(store)
+			recorder := httptest.NewRecorder()
 
-		url := fmt.Sprintf("/accounts/%d", tc.accountID)
-		request, err := http.NewRequest(http.MethodGet, url, nil)
-		require.NoError(t, err)
+			url := fmt.Sprintf("/accounts/%d", tc.accountID)
+			request, err := http.NewRequest(http.MethodGet, url, nil)
+			require.NoError(t, err)
 
-		server.router.ServeHTTP(recorder, request)
-		tc.checkResponse(t, recorder)
+			server.router.ServeHTTP(recorder, request)
+			tc.checkResponse(t, recorder)
+		})
 	}
 }
 
@@ -133,20 +135,22 @@ func TestDeleteAccount(t *testing.T) {
 	for i := range testCases {
 		tc := testCases[i]
 
-		ctrl := gomock.NewController(t)
+		t.Run(tc.name, func(t *testing.T) {
+			ctrl := gomock.NewController(t)
 
-		store := mockdb.NewMockStore(ctrl)
-		tc.buildStubs(store)
+			store := mockdb.NewMockStore(ctrl)
+			tc.buildStubs(store)
 
-		server := NewServer(store)
-		recorder := httptest.NewRecorder()
+			server := NewServer(store)
+			recorder := httptest.NewRecorder()
 
-		url := fmt.Sprintf("/accounts/%d", tc.accountID)
-		request, err := http.NewRequest(http.MethodDelete, url, nil)
-		require.NoError(t, err)
+			url := fmt.Sprintf("/accounts/%d", tc.accountID)
+			request, err := http.NewRequest(http.MethodDelete, url, nil)
+			require.NoError(t, err)
 
-		server.router.ServeHTTP(recorder, request)
-		tc.checkResponse(t, recorder)
+			server.router.ServeHTTP(recorder, request)
+			tc.checkResponse(t, recorder)
+		})
 	}
 }
 

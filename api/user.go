@@ -59,5 +59,5 @@ func (server *Server) createUser(ctx *gin.Context) {
 		PasswordChangedAt: acc.PasswordChangedAt,
 		CreatedAt:         acc.CreatedAt,
 	}
-	ctx.JSON(http.StatusOK, resAcc)
+	ctx.JSON(http.StatusCreated, resAcc)
 }
